@@ -1,0 +1,41 @@
+# Settings for southof-joplin-server.py
+# Relative paths start from the folder this file is in.
+
+# make-all-github and make-all-local ignore versions older than this.
+min_ver = "3.0.0"
+
+# File name of the tarballs, {version} becomes the Joplin version, like 3.8.1.
+# It needs some text before {version}, and must end in .tar.xz.
+# After a change, tarballs with the old name aren't recognized anymore: they are
+# never cleaned up, and make-all-local builds those versions again.
+archive_name = "southof-joplin-server-{version}.tar.xz"
+
+# There is one section per command.
+#
+# work_dir: extracted images and unfinished tarballs, needs several GB
+# dist_dir: finished tarballs
+#
+# Before building, joplin-extract/ and any tarballs matching archive_name left in
+# a work_dir are deleted (make-one only deletes joplin-extract/).  Nothing else in
+# these folders is touched.
+#
+# The log files always go next to this file: make-all-github.log, which is
+# committed, and make-all-local.log, which isn't.
+
+[make-one]
+work_dir = "workdir/make-one"  # the finished tarball stays here too
+
+[make-all-github]
+work_dir = "workdir-make-all-github"
+dist_dir = "dist"  # each tarball is deleted after its upload
+
+[make-all-local]
+work_dir = "workdir-make-all-local"
+dist_dir = "dist"  # versions that have a tarball here aren't built again
+
+[test-local]
+work_dir = "workdir-test-local"
+dist_dir = "workdir-test-local/dist"  # only the latest test is kept
+
+[extract-image]
+out_dir = "workdir/output"  # used when -o isn't given

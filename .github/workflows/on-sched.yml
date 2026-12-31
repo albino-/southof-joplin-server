@@ -1,0 +1,37 @@
+name: ci-on-sched
+
+# Controls when the workflow will run
+on:
+  # Triggers the workflow on push events but only for the "main" branch
+  push:
+    branches: [ "main" ]
+  schedule:
+    - cron: "10 8 * * *"
+
+  # Allows you to run this workflow manually from the Actions tab
+  workflow_dispatch:
+
+permissions:
+  contents: write # needed to create releases and push make-all-github.log
+
+jobs:
+  release-missing-versions:
+    runs-on: ubuntu-latest
+    # never let two runs build releases at the same time
+    concurrency:
+      group: joplin-releases
+    steps:
+      - name: checkout
+        uses: actions/checkout@v7
+
+      - name: pre-reqs
+        run: ./southof-joplin-server.py pre-reqs
+
+      - name: release missing versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # make-all-github commits a line to make-all-github.log per release
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          ./southof-joplin-server.py make-all-github

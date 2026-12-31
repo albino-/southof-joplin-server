@@ -1,0 +1,8 @@
+# The folders set in config.toml
+/dist/
+/workdir/
+/workdir-make-all-github/
+/workdir-make-all-local/
+/workdir-test-local/
+
+/make-all-local.log
